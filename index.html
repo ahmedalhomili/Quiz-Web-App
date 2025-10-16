@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اختبار نظم التشغيل | OS Quiz</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Font Awesome للأيقونات -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- شريط التنقل -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-laptop-code"></i>
+                <span class="logo-text">OS Quiz</span>
+            </div>
+            <div class="nav-controls">
+                <button id="langBtn" class="icon-btn" title="تبديل اللغة">
+                    <i class="fas fa-language"></i>
+                </button>
+                <button id="themeBtn" class="icon-btn" title="تبديل الوضع">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- شريط الإشعارات -->
+    <div id="notify" class="notify hidden" role="status" aria-live="polite"></div>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="container">
+        
+        <!-- صفحة البداية -->
+        <section id="intro" class="card intro-section">
+            <div class="intro-header">
+                <div class="icon-wrapper">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <h1 class="main-title" data-en="Operating Systems Quiz" data-ar="اختبار نظم التشغيل">
+                    اختبار نظم التشغيل
+                </h1>
+                <p class="subtitle" data-en="Test your knowledge in Operating Systems" data-ar="اختبر معلوماتك في نظم التشغيل">
+                    اختبر معلوماتك في نظم التشغيل
+                </p>
+            </div>
+
+
+            <div class="quiz-info">
+                <div class="info-item">
+                    <i class="fas fa-question-circle"></i>
+                    <span data-en="Multiple Questions" data-ar="أسئلة متعددة">أسئلة متعددة</span>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-clock"></i>
+                    <span data-en="No Time Limit" data-ar="بدون وقت محدد">بدون وقت محدد</span>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-chart-line"></i>
+                    <span data-en="Instant Results" data-ar="نتائج فورية">نتائج فورية</span>
+                </div>
+            </div>
+
+            <button id="startBtn" class="btn btn-primary btn-large">
+                <i class="fas fa-play"></i>
+                <span data-en="Start Quiz" data-ar="ابدأ الاختبار">ابدأ الاختبار</span>
+            </button>
+            
+            <div class="info-card">
+                <div class="developer-info">
+                    <div class="avatar">
+                        <i class="fas fa-user-graduate"></i>
+                    </div>
+                    <div class="developer-details">
+                        <h3 data-en="Prepared by" data-ar="إعداد">إعداد</h3>
+                        <h2>أحمد الهميلي</h2>
+                        <p class="role" data-en="Computer Science Student" data-ar="طالب امن سيبراني">
+                            طالب امن سيبراني
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="social-links">
+                    <a href="https://instagram.com/ahmed_alhemaili" target="_blank" class="social-btn instagram">
+                        <i class="fab fa-instagram"></i>
+                        <span>Instagram</span>
+                    </a>
+                    <a href="https://t.me/ahmed_alhemaili" target="_blank" class="social-btn telegram">
+                        <i class="fab fa-telegram"></i>
+                        <span>Telegram</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- شاشة الاختبار -->
+        <section id="quiz" class="card hidden">
+            <div class="quiz-header">
+                <div class="progress-info">
+                    <span id="progress" class="progress-text">السؤال 1 من 10</span>
+                    <span id="timer" class="timer">
+                        <i class="fas fa-clock"></i>
+                        <span id="timeElapsed">00:00</span>
+                    </span>
+                </div>
+                <div class="progress-wrap">
+                    <div id="progressBar" class="progress-bar"></div>
+                </div>
+            </div>
+
+            <div class="question-container">
+                <h2 id="question" class="question">سيظهر نص السؤال هنا</h2>
+            </div>
+
+            <ul id="options" class="options" role="list">
+                <!-- سيتم حقن الخيارات هنا -->
+            </ul>
+
+            <div id="feedback" class="feedback hidden" aria-live="polite"></div>
+
+            <div class="actions">
+                <button id="prevBtn" class="btn btn-secondary" disabled>
+                    <i class="fas fa-arrow-right"></i>
+                    <span data-en="Previous" data-ar="السابق">السابق</span>
+                </button>
+                <button id="reviewBtn" class="btn btn-outline">
+                    <i class="fas fa-list-check"></i>
+                    <span data-en="Review" data-ar="مراجعة">مراجعة</span>
+                </button>
+                <button id="nextBtn" class="btn btn-secondary">
+                    <span data-en="Next" data-ar="التالي">التالي</span>
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- شاشة المراجعة -->
+        <section id="preReview" class="card hidden">
+            <h2 class="section-title">
+                <i class="fas fa-clipboard-check"></i>
+                <span data-en="Review Answers" data-ar="مراجعة الإجابات">مراجعة الإجابات</span>
+            </h2>
+            <p id="unansweredInfo" class="info-text">—</p>
+            <div id="checklist" class="review-grid">
+                <!-- قائمة بكل الأسئلة -->
+            </div>
+            <div class="actions">
+                <button id="backToQuizBtn" class="btn btn-secondary">
+                    <i class="fas fa-arrow-right"></i>
+                    <span data-en="Back to Quiz" data-ar="العودة للاختبار">العودة للاختبار</span>
+                </button>
+                <button id="finalSubmitBtn" class="btn btn-success">
+                    <i class="fas fa-check-circle"></i>
+                    <span data-en="Submit Quiz" data-ar="إنهاء الاختبار">إنهاء الاختبار</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- شاشة النتيجة -->
+        <section id="result" class="card hidden">
+            <div class="result-header">
+                <div class="result-icon">
+                    <i class="fas fa-trophy"></i>
+                </div>
+                <h2 data-en="Your Results" data-ar="نتيجتك">نتيجتك</h2>
+            </div>
+            
+            <div class="score-container">
+                <div class="score-circle">
+                    <svg class="progress-ring" width="200" height="200">
+                        <circle class="progress-ring-circle" stroke="#e0e0e0" stroke-width="10" fill="transparent" r="90" cx="100" cy="100"/>
+                        <circle id="scoreCircle" class="progress-ring-circle progress-ring-fill" stroke="#4CAF50" stroke-width="10" fill="transparent" r="90" cx="100" cy="100"/>
+                    </svg>
+                    <div class="score-text">
+                        <span id="scorePercentage" class="percentage">0%</span>
+                        <span id="scoreText" class="score-detail">0 / 0</span>
+                    </div>
+                </div>
+            </div>
+
+            <div id="review" class="review-section">
+                <!-- مراجعة الأسئلة -->
+            </div>
+
+            <div class="actions">
+                <button id="restartBtn" class="btn btn-primary btn-large">
+                    <i class="fas fa-rotate-right"></i>
+                    <span data-en="Retry Quiz" data-ar="إعادة الاختبار">إعادة الاختبار</span>
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- الفوتر -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p>
+                <span data-en="Developed with" data-ar="تم التطوير بـ">تم التطوير بـ</span>
+                <i class="fas fa-heart"></i>
+                <span data-en="by Ahmed Al-Tayeb" data-ar="بواسطة أحمد الهميلي">بواسطة أحمد الهميلي</span>
+            </p>
+            <p class="copyright">© 2025 OS Quiz App</p>
+        </div>
+    </footer>
+
+    <script src="data.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
